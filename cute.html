@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>First Page</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrious/4.0.2/qrious.min.js"></script>
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: rgb(70, 2, 2);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    video {
+      width: 200px;
+      max-width: 60%;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    .heading {
+      color: white;
+    }
+
+    .heading h1 {
+      font-size: 50px;
+    }
+
+    .heading p {
+      font-size: 28px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    .btn,
+    .bbn {
+      display: inline-block;
+      background: maroon;
+      color: white;
+      text-decoration: none;
+      padding: 15px 30px;
+      border-radius: 20px;
+      font-size: 16px;
+      transition: 0.3s;
+      width: 120px;
+    }
+
+    .btn:hover,
+    .bbn:hover {
+      background: #900;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      transform: translateY(-3px);
+    }
+  </style>
+</head>
+
+<body onclick="playMusic()">
+
+  <audio id="bgMusic" loop>
+    <source src="audio/cutee.mpeg" type="audio/mp3">
+  </audio>
+  <canvas id="qr"></canvas>
+
+  <div class="container">
+    <video autoplay muted loop playsinline>
+      <source src="videos/first (1).mp4" type="video/mp4">
+    </video>
+
+    <div class="heading">
+      <h1>Will You Be Mine?</h1>
+      <p>Life is so short, so is our time with each other care to spend with me...🥺</p>
+    </div>
+
+    <div class="buttons">
+      <a href="cute1.html" class="btn">YES</a>
+      <a href="cute2.html" class="bbn">NO</a>
+    </div>
+  </div>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById("bgMusic");
+      music.play();
+      document.body.onclick = null;
+    }
+  var qr = new QRious({
+    element: document.getElementById('qr'),
+    value: 'https://github.com/noorfatimaaaaa/first-page',
+    size: 250
+  });
+  </script>
+
+</body>
+
+</html>
